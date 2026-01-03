@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_tp_badge_assignment_tree" model="ir.ui.view">
+        <field name="name">tp.badge.assignment.tree</field>
+        <field name="model">tp.badge.assignment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="badge_id"/>
+                <field name="partner_id"/>
+                <field name="assigned_by"/>
+                <field name="date_assigned"/>
+                <field name="date_expire"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tp_badge_assignment_form" model="ir.ui.view">
+        <field name="name">tp.badge.assignment.form</field>
+        <field name="model">tp.badge.assignment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activer" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_revoke" type="object" string="Révoquer" class="btn-secondary" invisible="state not in ('draft','active','expired')"/>
+                    <button name="action_set_expired" type="object" string="Marquer expiré" class="btn-secondary" invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,expired,revoked"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="badge_id"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="assigned_by" readonly="1"/>
+                            <field name="date_assigned"/>
+                            <field name="date_expire"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tp_badge_assignment" model="ir.actions.act_window">
+        <field name="name">Attribution de badges</field>
+        <field name="res_model">tp.badge.assignment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

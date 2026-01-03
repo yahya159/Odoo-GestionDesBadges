@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_tp_badge_tree" model="ir.ui.view">
+        <field name="name">tp.badge.tree</field>
+        <field name="model">tp.badge</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="badge_type"/>
+                <field name="validity_days"/>
+                <field name="assignment_count" string="Attributions"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tp_badge_form" model="ir.ui.view">
+        <field name="name">tp.badge.form</field>
+        <field name="model">tp.badge</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom du badge"/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="badge_type"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="validity_days"/>
+                            <field name="image_128" widget="image"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Attributions">
+                            <button type="object" name="action_view_assignments" string="Voir les attributions" class="btn-primary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tp_badge" model="ir.actions.act_window">
+        <field name="name">Gestion des badges</field>
+        <field name="res_model">tp.badge</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

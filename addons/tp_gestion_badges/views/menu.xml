@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_tp_badges_root" name="Badges" sequence="10"/>
+
+    <menuitem id="menu_tp_badges_manage"
+              name="Gestion des badges"
+              parent="menu_tp_badges_root"
+              action="action_tp_badge"
+              sequence="10"/>
+
+    <menuitem id="menu_tp_badges_assign"
+              name="Attribution de badges"
+              parent="menu_tp_badges_root"
+              action="action_tp_badge_assignment"
+              sequence="20"/>
+</odoo>

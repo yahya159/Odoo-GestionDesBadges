@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Contact -->
+    <record id="partner_elgataa_yahya" model="res.partner">
+        <field name="name">EL GATAA Yahya</field>
+        <field name="company_type">person</field>
+    </record>
+
+    <!-- Badge -->
+    <record id="badge_excellence" model="tp.badge">
+        <field name="name">Badge Excellence</field>
+        <field name="code">EXC-001</field>
+        <field name="badge_type">gold</field>
+        <field name="validity_days">0</field>
+        <field name="description">Badge attribué pour performance exceptionnelle.</field>
+    </record>
+
+    <!-- Attribution -->
+    <record id="assign_excellence_yahya" model="tp.badge.assignment">
+        <field name="badge_id" ref="badge_excellence"/>
+        <field name="partner_id" ref="partner_elgataa_yahya"/>
+        <field name="state">active</field>
+    </record>
+</odoo>
